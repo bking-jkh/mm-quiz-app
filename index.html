@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>MM 刷题 - Mathematical Modeling</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;background:#f8f9fa;color:#1a1a2e;min-height:100dvh;-webkit-tap-highlight-color:transparent;user-select:none}
+.container{max-width:480px;margin:0 auto;padding:12px 16px 24px}
+.header{text-align:center;padding:16px 0 8px}
+.header h1{font-size:22px;font-weight:700}
+.header .sub{font-size:13px;color:#555;margin-top:2px}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin:8px 0 16px}
+.progress-bar{flex:1;height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:#2563eb;border-radius:3px;transition:width .3s}
+.progress-text{font-size:13px;color:#555;white-space:nowrap;min-width:44px;text-align:right}
+.badge-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-size:11px;padding:3px 10px;border-radius:99px;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;font-weight:600}
+.badge.imp{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.q-card{background:#fff;border-radius:16px;padding:20px 18px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:12px;border:1px solid #e5e7eb;min-height:320px}
+.q-type{font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.q-title{font-size:17px;line-height:1.6;font-weight:600;margin-bottom:16px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt-btn{display:block;width:100%;text-align:left;padding:14px 16px;font-size:16px;font-weight:500;border:2px solid #e5e7eb;border-radius:12px;background:#fff;color:#1a1a2e;cursor:pointer;font-family:inherit;-webkit-appearance:none}
+.opt-btn:active{transform:scale(.98);background:#f0f5ff}
+.opt-btn.correct{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.opt-btn.wrong{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+.opt-btn.show-correct{border-color:#16a34a;background:#f0fdf4}
+.opt-btn:disabled{pointer-events:none;opacity:.85}
+.fill-input{width:100%;font-size:18px;padding:14px 16px;border:2px solid #e5e7eb;border-radius:12px;font-family:inherit;outline:none}
+.fill-input:focus{border-color:#2563eb}
+.fill-submit{width:100%;margin-top:12px;padding:14px;font-size:17px;font-weight:700;background:#2563eb;color:#fff;border:none;border-radius:12px;cursor:pointer;font-family:inherit}
+.fill-submit:active{opacity:.8}
+.explain{margin-top:16px;padding:14px 16px;background:#fffbeb;border-radius:12px;border:1px solid #fde68a;display:none;font-size:15px;line-height:1.7}
+.explain.show{display:block}
+.explain strong{color:#92400e}
+.explain .ref{font-size:12px;color:#a16207;margin-top:6px;display:block}
+.bottom-bar{display:flex;gap:10px;margin-top:4px}
+.btn{flex:1;padding:14px;font-size:16px;font-weight:700;border:none;border-radius:12px;cursor:pointer;font-family:inherit;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn-next{background:#2563eb;color:#fff}
+.btn-prev{background:#e5e7eb;color:#1a1a2e}
+.btn-reset{background:#fff;border:2px solid #e5e7eb;color:#555;font-size:14px;padding:10px}
+.finish{text-align:center;padding:40px 20px}
+.finish h2{font-size:28px;margin-bottom:8px}
+.finish .score{font-size:56px;font-weight:800;margin:16px 0}
+.finish .stat-row{display:flex;justify-content:center;gap:24px;margin:12px 0}
+.finish .stat{text-align:center}
+.finish .stat .n{font-size:28px;font-weight:700}
+.finish .stat .l{font-size:13px;color:#555}
+.home{text-align:center;padding:24px 0}
+.home h2{font-size:22px;margin-bottom:4px}
+.home p{font-size:14px;color:#555;margin-bottom:20px}
+.filter-section{margin-bottom:20px}
+.filter-section h3{font-size:14px;color:#555;margin-bottom:8px;text-align:left}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:8px 14px;border-radius:99px;border:2px solid #e5e7eb;background:#fff;cursor:pointer;font-weight:600;font-family:inherit}
+.chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.chip:active{transform:scale(.95)}
+.btn-start{width:100%;padding:16px;font-size:18px;font-weight:700;background:#2563eb;color:#fff;border:none;border-radius:14px;cursor:pointer;font-family:inherit;margin-top:12px}
+.btn-start:active{opacity:.8}
+.btn-wrong{width:100%;padding:14px;font-size:16px;font-weight:600;background:#fff;color:#dc2626;border:2px solid #dc2626;border-radius:14px;cursor:pointer;font-family:inherit;margin-top:8px}
+.hidden{display:none!important}
+.wrong-item{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #e5e7eb;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.wrong-item .q{font-size:15px;font-weight:600}
+.wrong-item .a{font-size:14px;margin-top:4px;color:#dc2626}
+.wrong-item .a span{color:#16a34a}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<div class="container">
+<div id="homeScreen">
+<div class="home">
+<div style="font-size:56px;margin-bottom:12px">📐</div>
+<h2>Mathematical Modeling</h2>
+<p>期末复习 · <span id="qTotal">98</span> 题 · 选择 ~80% + 填空 ~20%<br>基于 9 份课件 (Lecture 0-8)</p>
+</div>
+<div class="filter-section">
+<h3>📂 按知识点筛选</h3>
+<div class="chip-row" id="topicChips"></div>
+</div>
+<div class="filter-section">
+<h3>⭐ 按重要等级筛选</h3>
+<div class="chip-row" id="starChips">
+<button class="chip active" data-stars="all">全部</button>
+<button class="chip" data-stars="3">⭐⭐⭐ 高频</button>
+<button class="chip" data-stars="2">⭐⭐ 中频</button>
+<button class="chip" data-stars="1">⭐ 低频</button>
+</div>
+</div>
+<p style="font-size:13px;color:#555;margin-top:4px">匹配 <strong id="matchCount">98</strong> 题</p>
+<button class="btn-start" id="btnStart">开始刷题</button>
+<button class="btn-wrong" id="btnWrongHome" style="display:none">📋 错题集 (<span id="wrongCountHome">0</span>)</button>
+</div>
+<div id="quizScreen" class="hidden">
+<div class="header"><h1>MM 刷题</h1></div>
+<div class="progress-wrap">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="progress-text" id="progressLabel">0/0</div>
+</div>
+<div class="badge-row" id="badgeRow"></div>
+<div class="q-card" id="qCard"></div>
+<div class="bottom-bar">
+<button class="btn btn-prev" id="btnPrev" disabled>上一题</button>
+<button class="btn btn-next" id="btnNext">下一题</button>
+</div>
+<button class="btn btn-reset" id="btnHome" style="width:100%;margin-top:8px">返回首页</button>
+</div>
+<div id="finishScreen" class="hidden">
+<div class="finish" id="finishContent"></div>
+<button class="btn btn-next" id="btnFinishHome" style="width:100%">返回首页</button>
+</div>
+<div id="wrongScreen" class="hidden">
+<div class="header"><h1>📋 错题集</h1></div>
+<div id="wrongContent"></div>
+<button class="btn btn-reset" id="btnWrongBack" style="width:100%;margin-top:8px">返回首页</button>
+<button class="btn btn-reset" id="btnClearWrong" style="width:100%;margin-top:6px;color:#dc2626">清空错题集</button>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+// EMBEDDED Q DATA
+var QDATA = [{"t": "Introduction & Modeling", "s": 2, "ty": "mc", "q": "Mathematical modeling is best described as:", "o": ["Solving pure math problems", "Translating application problems into tractable mathematical formulations", "Writing computer programs", "Collecting experimental data"], "a": 1, "x": "Mathematical modeling is the art of translating problems from an application area into tractable mathematical formulations whose theoretical and numerical analysis provides insight, answers, and guidance.", "r": "Lecture 0 - What is mathematical modeling"}, {"t": "Introduction & Modeling", "s": 2, "ty": "mc", "q": "The correct order of the Five-Step Method is:", "o": ["Formulate → Solve → Ask → Select → Answer", "Ask → Select → Formulate → Solve → Answer", "Select → Ask → Formulate → Solve → Answer", "Ask → Formulate → Select → Solve → Answer"], "a": 1, "x": "Five steps: 1. Ask the question (variables, assumptions, objective); 2. Select the modeling approach; 3. Formulate the model; 4. Solve the model; 5. Answer the question.", "r": "Lecture 1 - The Five-step Method"}, {"t": "Introduction & Modeling", "s": 2, "ty": "mc", "q": "In Step 1 (Ask the question), you should identify:", "o": ["Only the objective function", "Variables, assumptions, and the objective", "The final answer and sensitivity analysis", "The modeling approach and solution method"], "a": 1, "x": "Step 1 involves: listing all variables with units, stating assumptions (equations/inequalities), checking units, and stating the objective in precise mathematical terms.", "r": "Lecture 1 - Step 1: Ask the question"}, {"t": "Introduction & Modeling", "s": 2, "ty": "mc", "q": "Step 2 (Select the modeling approach) involves:", "o": ["Writing computer code", "Choosing a general solution procedure for the problem type", "Computing derivatives", "Drawing graphs"], "a": 1, "x": "Step 2 chooses a general solution procedure. Many types of problems can be stated in a standard form for which an effective general solution procedure exists. Success requires experience, skill, and familiarity with literature.", "r": "Lecture 1 - Step 2: Select the modeling approach"}, {"t": "Introduction & Modeling", "s": 2, "ty": "mc", "q": "Step 5 (Answer the question) requires:", "o": ["Presenting the mathematical derivation in detail", "Rephrasing results in nontechnical terms without mathematical symbols", "Listing all partial derivatives computed", "Writing pseudocode for the solution algorithm"], "a": 1, "x": "Step 5: Rephrase results in nontechnical terms. Avoid mathematical symbols and jargon. Anyone who understands the original question should understand your answer.", "r": "Lecture 1 - Step 5: Answer the question"}, {"t": "Introduction & Modeling", "s": 2, "ty": "mc", "q": "In the 11 coins problem (nickels 5c + dimes 10c = 70c total), how many nickels?", "o": ["3", "5", "8", "11"], "a": 2, "x": "Let x=nickels, y=dimes. x+y=11 and 5x+10y=70. From first equation: y=11-x. Substitute: 5x+10(11-x)=70 → 5x+110-10x=70 → -5x=-40 → x=8, y=3. So 8 nickels.", "r": "Lecture 0 - Toy example: coins problem"}, {"t": "Introduction & Modeling", "s": 2, "ty": "mc", "q": "In the bacteria growth problem (500 → 8000 in 3 hrs), the growth constant k equals:", "o": ["ln(16)/3", "3 ln(16)", "ln(8000)/3", "ln(500)/3"], "a": 0, "x": "y(t)=y(0)e^{kt}=500e^{kt}. At t=3: 8000=500e^{3k} → e^{3k}=16 → 3k=ln(16) → k=ln(16)/3.", "r": "Lecture 0 - Toy example: bacteria growth"}, {"t": "Introduction & Modeling", "s": 2, "ty": "fill", "q": "In the five-step method, after solving the model we should check: does your answer make ___?", "a": "sense", "x": "In Step 4, be careful in your mathematics and check: Does your answer make sense? Use appropriate technology to reduce errors.", "r": "Lecture 1 - Step 4: Solve the model"}, {"t": "Introduction & Modeling", "s": 1, "ty": "mc", "q": "Which is NOT one of the five steps in the modeling method from the textbook?", "o": ["Ask the question", "Formulate the model", "Validate with experiments", "Select the modeling approach"], "a": 2, "x": "The five steps are: Ask, Select, Formulate, Solve, Answer. Experimental validation is important in practice but is not one of the five formal steps in the textbook framework.", "r": "Lecture 1 - Five-step method overview"}, {"t": "Introduction & Modeling", "s": 2, "ty": "mc", "q": "Sensitivity analysis is performed because:", "o": ["The five-step method requires it in Step 2", "We are rarely certain all assumptions are exactly valid", "It makes the math more complex", "It replaces Step 5"], "a": 1, "x": "The process begins by making assumptions. We are rarely certain enough to expect all assumptions to be exactly valid. Therefore, we need to consider how sensitive our conclusions are to each assumption.", "r": "Lecture 1 - Sensitivity Analysis"}, {"t": "One Variable Optimization", "s": 3, "ty": "mc", "q": "In the pig problem, the profit function is $P(t) = (0.65-0.01t)(200+5t) - 0.45t$. Expanded, this equals:", "o": ["$-0.05t^2 + 0.8t + 130$", "$-0.05t^2 - 0.8t + 130$", "$0.05t^2 + 0.8t + 130$", "$-0.05t^2 + 0.8t - 130$"], "a": 0, "x": "$P = (0.65-0.01t)(200+5t)-0.45t = 130+3.25t-2t-0.05t^2-0.45t = -0.05t^2+0.8t+130$. Check each term carefully.", "r": "Lecture 1 - Pig problem formulation"}, {"t": "One Variable Optimization", "s": 3, "ty": "mc", "q": "In the pig problem, the optimal time to sell t satisfies $f'(t)=0$ at:", "o": ["t = 6 days", "t = 8 days", "t = 10 days", "t = 12 days"], "a": 1, "x": "$f'(t) = -0.1t + 0.8 = -\\frac{1}{10}(t-8)$. Setting $f'(t)=0$ gives $t=8$. Since $f''(t)=-0.1<0$, this is a global maximum.", "r": "Lecture 1 - Solving the pig problem"}, {"t": "One Variable Optimization", "s": 3, "ty": "mc", "q": "In the pig problem, the optimal profit at t=8 is:", "o": ["$130.00", "$133.20", "$128.40", "$135.60"], "a": 1, "x": "$P(8) = -0.05(64) + 0.8(8) + 130 = -3.2 + 6.4 + 130 = 133.20$.", "r": "Lecture 1 - Pig problem optimal profit"}, {"t": "One Variable Optimization", "s": 3, "ty": "mc", "q": "For the pig problem with variable price falling rate r, the optimal time is $x = \\frac{7}{25r} - 20$. For what r is this formula valid?", "o": ["All $r > 0$", "$0 < r \\leq 0.014$", "$r \\geq 0.014$", "$r = 0.01$ only"], "a": 1, "x": "The formula $x = 7/(25r) - 20$ is valid when the expression is positive, i.e., $x \\geq 0 \\Rightarrow r \\leq 0.014$. For $r > 0.014$, $f'(x) < 0$ on $[0,\\infty)$ so optimal is $x=0$.", "r": "Lecture 1 - Sensitivity to price falling rate"}, {"t": "One Variable Optimization", "s": 3, "ty": "mc", "q": "In one-variable optimization, if $f$ is differentiable and attains a maximum at an interior point $x$, then:", "o": ["$f(x) = 0$", "$f'(x) = 0$", "$f''(x) = 0$", "$f'(x) > 0$"], "a": 1, "x": "If f attains its maximum or minimum at an interior point x in S, then f'(x) = 0, assuming f is differentiable at x. This is a necessary (not sufficient) condition.", "r": "Lecture 1 - One-variable optimization theorem"}, {"t": "One Variable Optimization", "s": 3, "ty": "mc", "q": "For the pig problem, if $r > 0.014$ (price falls too fast), the optimal strategy is:", "o": ["Wait longer to sell", "Sell immediately at t=0", "Sell at t=8", "Never sell"], "a": 1, "x": "For r>0.014, the vertex of the parabola y=f(x) lies outside x≥0 and f'(x)<0 on [0,+∞). Therefore, the optimal time to sell is at x=0 (sell immediately).", "r": "Lecture 1 - Sensitivity when r > 0.014"}, {"t": "One Variable Optimization", "s": 2, "ty": "fill", "q": "In the pig problem, the derivative of the profit function is $f'(x) = -\\frac{1}{10}(x - \\_\\_\\_)$", "a": "8", "x": "$f'(x) = -0.1x + 0.8 = -\\frac{1}{10}(x-8)$. Setting to zero gives x=8.", "r": "Lecture 1 - Pig problem derivative"}, {"t": "One Variable Optimization", "s": 2, "ty": "mc", "q": "The pig problem is modeled as what type of optimization problem?", "o": ["Linear programming", "One-variable unconstrained optimization", "Dynamic programming", "Stochastic optimization"], "a": 1, "x": "The pig problem is a one-variable optimization (maximum-minimum) problem. We are given y=f(x) on S⊆R and find the maximum.", "r": "Lecture 1 - Modeling approach for pig problem"}, {"t": "One Variable Optimization", "s": 2, "ty": "mc", "q": "In Step 3 (Formulate the model), we should:", "o": ["Solve the equations", "Restate Step 1 in terms of the approach from Step 2", "Graph the function", "Perform sensitivity analysis"], "a": 1, "x": "Step 3: Restate the question from Step 1 in terms of the modeling approach from Step 2. May need to relabel variables and note additional assumptions.", "r": "Lecture 1 - Step 3: Formulate the model"}, {"t": "One Variable Optimization", "s": 2, "ty": "mc", "q": "For the pig problem, the assumption $w = 200 + 5t$ means:", "o": ["Weight decreases linearly", "Pig gains 5 pounds per day at constant rate", "Weight grows exponentially", "Weight is constant"], "a": 1, "x": "The assumption w=200+5t means the pig gains 5 lbs/day at a constant rate. Initial weight is 200 lbs. This is one of the key assumptions in the basic model.", "r": "Lecture 1 - Pig problem assumptions"}, {"t": "Multivariable Optimization", "s": 3, "ty": "mc", "q": "For the color TV problem, the optimal production levels are approximately:", "o": ["$x_1=5000, x_2=5000$", "$x_1=4735, x_2=7043$", "$x_1=7043, x_2=4735$", "$x_1=4000, x_2=8000$"], "a": 1, "x": "Solving $\\nabla f=0$: $\\partial f/\\partial x_1 = 144 - 0.02x_1 - 0.007x_2 = 0$, $\\partial f/\\partial x_2 = 174 - 0.007x_1 - 0.02x_2 = 0$. Solution: $x_1=554000/117 \\approx 4735$, $x_2=824000/117 \\approx 7043$.", "r": "Lecture 2 - Color TV problem solution"}, {"t": "Multivariable Optimization", "s": 3, "ty": "mc", "q": "In the color TV problem, the Hessian matrix of $f$ is:", "o": ["$\\begin{pmatrix} 0.02 & 0.007 \\\\ 0.007 & 0.02 \\end{pmatrix}$", "$-0.001\\begin{pmatrix} 20 & 7 \\\\ 7 & 20 \\end{pmatrix}$", "$\\begin{pmatrix} -0.02 & -0.007 \\\\ -0.007 & -0.02 \\end{pmatrix}$", "$\\begin{pmatrix} 0.01 & 0 \\\\ 0 & 0.01 \\end{pmatrix}$"], "a": 1, "x": "$\\partial^2 f/\\partial x_1^2 = \\partial^2 f/\\partial x_2^2 = -0.02$, $\\partial^2 f/\\partial x_1\\partial x_2 = -0.007$. So $\\nabla^2 f = \\begin{pmatrix} -0.02 & -0.007 \\\\ -0.007 & -0.02 \\end{pmatrix} = -0.001\\begin{pmatrix} 20 & 7 \\\\ 7 & 20 \\end{pmatrix}$. This is negative definite, confirming a unique maximizer.", "r": "Lecture 2 - Color TV Hessian analysis"}, {"t": "Multivariable Optimization", "s": 3, "ty": "mc", "q": "In the TV problem, the Hessian is negative definite because:", "o": ["Its determinant is zero", "The matrix $\\begin{pmatrix} 20 & 7 \\\\ 7 & 20 \\end{pmatrix}$ is positive definite", "Its trace is zero", "All entries are negative"], "a": 1, "x": "Both leading principal minors of $\\begin{pmatrix} 20 & 7 \\\\ 7 & 20 \\end{pmatrix}$ are positive ($20>0$ and $400-49=351>0$), so it is positive definite. With the negative sign, $\\nabla^2 f$ is negative definite, implying f is strictly concave with a unique maximizer.", "r": "Lecture 2 - Positive definiteness test"}, {"t": "Multivariable Optimization", "s": 3, "ty": "mc", "q": "For the TV problem, the sensitivity $S(x_1, a)$ to price elasticity $a$ is approximately:", "o": ["0.27", "1.1", "0.5", "2.0"], "a": 1, "x": "$S(x_1,a) \\approx -1.1$. If price elasticity for 19-inch sets increases by 10%, we should make about 11% fewer 19-inch sets. This was computed using the chain rule: $\\frac{dx_1}{da} = -\\frac{66,480,000,000}{(40,000a-49)^2}$.", "r": "Lecture 2 - Sensitivity of TV problem"}, {"t": "Multivariable Optimization", "s": 3, "ty": "mc", "q": "At the optimum point in a multivariable unconstrained problem, by the chain rule: $\\frac{dy}{da} =$", "o": ["$\\frac{\\partial y}{\\partial x_1}\\frac{dx_1}{da} + \\frac{\\partial y}{\\partial x_2}\\frac{dx_2}{da} + \\frac{\\partial y}{\\partial a}$", "$\\frac{\\partial y}{\\partial a}$ only, since $\\frac{\\partial y}{\\partial x_1}=\\frac{\\partial y}{\\partial x_2}=0$ at the optimum", "$\\frac{\\partial y}{\\partial x_1}\\frac{dx_1}{da}$ only", "$\\frac{dy}{da} = 0$ always at optimum"], "a": 1, "x": "By the multivariable chain rule, $\\frac{dy}{da} = \\frac{\\partial y}{\\partial x_1}\\frac{dx_1}{da} + \\frac{\\partial y}{\\partial x_2}\\frac{dx_2}{da} + \\frac{\\partial y}{\\partial a}$. At the optimum, $\\partial y/\\partial x_1 = \\partial y/\\partial x_2 = 0$, so $dy/da = \\partial y/\\partial a$. The direct effect dominates.", "r": "Lecture 2 - Chain rule at optimum"}, {"t": "Multivariable Optimization", "s": 3, "ty": "mc", "q": "For an unconstrained multivariable optimization problem, at an interior extreme point:", "o": ["$f(x) = 0$", "$\\nabla f(x) = \\mathbf{0}$", "The Hessian must be zero", "$f$ must be linear"], "a": 1, "x": "If f attains its max or min at an interior point, then $\\nabla f(x) = \\mathbf{0}$ (all partial derivatives equal zero), assuming f is differentiable. This gives n equations in n unknowns.", "r": "Lecture 2 - Multivariable Fermat's rule"}, {"t": "Multivariable Optimization", "s": 2, "ty": "mc", "q": "A twice-differentiable function $f$ is strictly concave if and only if its Hessian matrix is:", "o": ["Positive definite everywhere", "Negative definite everywhere", "Zero everywhere", "Singular everywhere"], "a": 1, "x": "f is strictly concave if $\\nabla^2 f(x)$ is negative definite for all x. This guarantees a unique global maximizer. For convex functions, the Hessian is positive semi-definite.", "r": "Lecture 2 - Hessian and concavity"}, {"t": "Multivariable Optimization", "s": 2, "ty": "fill", "q": "A symmetric matrix is positive definite if and only if all its leading principal ___ are positive.", "a": "minors", "x": "Sylvester's criterion: a symmetric matrix is positive definite iff all leading principal minors are positive. For $\\begin{pmatrix} a & b \\\\ b & c \\end{pmatrix}$: need $a>0$ and $ac-b^2>0$.", "r": "Lecture 2 - Leading principal minors test"}, {"t": "Multivariable Optimization", "s": 2, "ty": "mc", "q": "In the color TV problem, the profit function $f(x_1,x_2)$ is:", "o": ["Linear in both variables", "A paraboloid (quadratic) in $x_1$ and $x_2$", "Exponential in both variables", "A cubic function"], "a": 1, "x": "The profit function is quadratic: $f(x_1,x_2) = (339-0.01x_1-0.003x_2)x_1 + (399-0.004x_1-0.01x_2)x_2 - (400,000+195x_1+225x_2)$. Expanding gives a quadratic form — a paraboloid.", "r": "Lecture 2 - TV problem function form"}, {"t": "Multivariable Optimization", "s": 2, "ty": "mc", "q": "The color TV problem's maximum profit is approximately:", "o": ["$400,000", "$553,641", "$700,000", "$1,000,000"], "a": 1, "x": "Maximum profit $y = 21,592,000/39 \\approx 553,641$. This is obtained by substituting the optimal $x_1, x_2$ back into the profit function.", "r": "Lecture 2 - TV problem profit result"}, {"t": "Computational Methods", "s": 3, "ty": "mc", "q": "Newton's method for solving $F(x)=0$ uses the iteration:", "o": ["$x_{k+1} = x_k - F(x_k)$", "$x_{k+1} = x_k - \\frac{F(x_k)}{F'(x_k)}$", "$x_{k+1} = x_k + F'(x_k)$", "$x_{k+1} = x_k - F'(x_k) \\cdot F(x_k)$"], "a": 1, "x": "Newton's method: $x_{k+1} = x_k - F(x_k)/F'(x_k)$. It works by linear approximation: $F(x) \\approx F(x_k) + F'(x_k)(x-x_k)$. Setting this to zero and solving for x gives the iteration.", "r": "Lecture 3 - Newton's method formula"}, {"t": "Computational Methods", "s": 3, "ty": "mc", "q": "The two stages of numerical solution are:", "o": ["Formulation and verification", "Global method (rough) + Local method (precise)", "Graphing and printing", "Integration and differentiation"], "a": 1, "x": "First, apply a global method (graphing) to locate an approximate solution. Then, apply a fast local method (Newton) to determine the exact solution to desired accuracy. These are the two stages common to most solution methods.", "r": "Lecture 3 - Two stages of numerical solution"}, {"t": "Computational Methods", "s": 3, "ty": "mc", "q": "In the pig problem with nonlinear growth ($w=200e^{0.025t}$), the objective function is:", "o": ["$f(x) = (0.65-0.01x)(200+5x) - 0.45x$", "$f(x) = (0.65-0.01x)(200e^{0.025x}) - 0.45x$", "$f(x) = 0.65 \\cdot 200e^{0.025x}$", "$f(x) = 200e^{0.025x} - 0.45x$"], "a": 1, "x": "With nonlinear growth $w=200e^{0.025t}$ (from $dw/dt = cw$ where c=0.025): $f(x) = (0.65-0.01x)(200e^{0.025x}) - 0.45x$. The derivative $f'(x)=0$ cannot be solved algebraically.", "r": "Lecture 3 - Pig problem with nonlinear growth"}, {"t": "Computational Methods", "s": 3, "ty": "mc", "q": "Newton's method for the nonlinear pig problem solves $F(x)=0$ where $F(x)$ equals:", "o": ["$(0.65-0.01x)(200e^{0.025x})$", "$(130c - 2cx)e^{cx} - 0.45$", "$200e^{0.025x} - 200 - 5x$", "$0.65 - 0.01x$"], "a": 1, "x": "For varying growth rate c: $F(x) = f'(x) = (130c - 2cx)e^{cx} - 0.45 = 0$. With $c=0.025$: $F(x) = (3.25 - 0.05x)e^{0.025x} - 0.45$. Newton's method: $x_{k+1} = x_k - F(x_k)/F'(x_k)$.", "r": "Lecture 3 - Newton's method for pig problem"}, {"t": "Computational Methods", "s": 2, "ty": "mc", "q": "The Random Search algorithm for optimization:", "o": ["Solves $\\nabla f=0$ analytically", "Picks N random feasible points and selects the best one", "Uses gradient descent with random step sizes", "Searches along random coordinate directions"], "a": 1, "x": "Random search: pick N feasible points at random and select the one yielding the smallest (or largest) objective function value. Accuracy is roughly the same as an equally spaced N-point grid.", "r": "Lecture 3 - Random search method"}, {"t": "Computational Methods", "s": 2, "ty": "mc", "q": "Compared to grid search, random search is generally:", "o": ["More accurate for the same N", "More flexible and easier to implement", "Always slower", "Only works for 1D problems"], "a": 1, "x": "Random search is more flexible and easier to implement than grid search. Performance is essentially the same for the same N. Each extra decimal of accuracy requires N to increase by a factor of 100.", "r": "Lecture 3 - Random search vs grid search"}, {"t": "Computational Methods", "s": 2, "ty": "fill", "q": "In Newton's method, if the current estimate is $x_0$, the next estimate is $x_1 = x_0 - \\frac{F(x_0)}{\\_\\_\\_}$", "a": "F'(x0)", "x": "Newton's method: $x_1 = x_0 - F(x_0)/F'(x_0)$. Based on the tangent line approximation near $x_0$: $F(x) \\approx F(x_0) + F'(x_0)(x-x_0)$.", "r": "Lecture 3 - Newton's method iteration"}, {"t": "Computational Methods", "s": 2, "ty": "mc", "q": "The global method used for one-variable optimization in Lecture 3 is:", "o": ["Random search", "Grid search", "Graphical method", "Simulated annealing"], "a": 2, "x": "For one-variable optimization, graphing is the simplest and most useful global method. We produce a complete graph showing all important features, then zoom in for better estimates.", "r": "Lecture 3 - Graphical method as global method"}, {"t": "Computational Methods", "s": 2, "ty": "mc", "q": "For the nonlinear pig problem with $c=0.025$, the optimal selling time found via Newton's method is approximately:", "o": ["8 days", "15 days", "19.5 days", "25 days"], "a": 2, "x": "With nonlinear growth, the optimal time is about 19.5 days (vs. 8 days with linear growth). The difference arises because the pig is still growing at an increasing rate.", "r": "Lecture 3 - Nonlinear pig optimal time"}, {"t": "Computational Methods", "s": 2, "ty": "mc", "q": "A 'complete graph' of a function for optimization should:", "o": ["Only show the maximum point", "Show all important features over the entire domain", "Use a logarithmic scale", "Show the derivative only"], "a": 1, "x": "A complete graph shows all important features needed for the solution over the entire domain. For the pig problem, we need to see the function from x=0 to at least x=20 to identify the maximum.", "r": "Lecture 3 - Complete graph concept"}, {"t": "Convex Optimization & FPPA", "s": 3, "ty": "mc", "q": "A set $E$ is convex if for any $x, y \\in E$ and any $t \\in (0,1)$:", "o": ["$x + y \\in E$", "$tx + (1-t)y \\in E$", "$t(x-y) \\in E$", "$x \\cdot y \\in E$"], "a": 1, "x": "A set E is convex if for any x,y ∈ E and any t ∈ (0,1), the convex combination tx+(1-t)y ∈ E. This means the entire line segment between any two points lies within the set.", "r": "Lecture 4 - Convex set definition"}, {"t": "Convex Optimization & FPPA", "s": 3, "ty": "mc", "q": "A function $f$ is convex on a convex set $E$ if for any $x, y \\in E$ and $t \\in (0,1)$:", "o": ["$f(tx+(1-t)y) = tf(x)+(1-t)f(y)$", "$f(tx+(1-t)y) \\leq tf(x)+(1-t)f(y)$", "$f(tx+(1-t)y) \\geq tf(x)+(1-t)f(y)$", "$f(tx+(1-t)y) = f(x)+f(y)$"], "a": 1, "x": "Convex function: $f(tx+(1-t)y) \\leq tf(x)+(1-t)f(y)$. The function lies below the chord connecting any two points. For concave functions, the inequality is reversed.", "r": "Lecture 4 - Convex function definition"}, {"t": "Convex Optimization & FPPA", "s": 3, "ty": "mc", "q": "For a differentiable function $f$ on a convex open set, $f$ is convex iff for any $x, y$:", "o": ["$f(y) = f(x) + \\nabla f(x)^T(y-x)$", "$f(y) \\geq f(x) + \\nabla f(x)^T(y-x)$", "$f(y) \\leq f(x) + \\nabla f(x)^T(y-x)$", "$\\nabla f(x) = \\nabla f(y)$"], "a": 1, "x": "A differentiable f is convex iff $f(y) \\geq f(x) + \\langle\\nabla f(x), y-x\\rangle$ for all x,y. This means the function lies above its tangent hyperplane at every point.", "r": "Lecture 4 - Differentiable convex function characterization"}, {"t": "Convex Optimization & FPPA", "s": 3, "ty": "mc", "q": "For a $C^2$ function, convexity is equivalent to:", "o": ["$\\nabla^2 f(x)$ is negative definite for all $x$", "$\\nabla^2 f(x)$ is positive semi-definite for all $x$", "$\\nabla^2 f(x) = 0$ for all $x$", "$\\nabla^2 f(x)$ has zero trace"], "a": 1, "x": "A twice continuously differentiable function f on a convex open set E is convex iff its Hessian $\\nabla^2 f(x)$ is positive semi-definite for every x ∈ E.", "r": "Lecture 4 - Hessian condition for convexity"}, {"t": "Convex Optimization & FPPA", "s": 3, "ty": "mc", "q": "Fermat's rule for differentiable convex functions states $x^* \\in \\arg\\min f$ iff:", "o": ["$f(x^*) = 0$", "$\\nabla f(x^*) = 0$", "$\\nabla^2 f(x^*) = 0$", "$x^* = 0$"], "a": 1, "x": "For a differentiable convex f on a convex open set E: $x^* \\in \\arg\\min f$ iff $\\nabla f(x^*) = 0$. This follows from the gradient inequality: if $\\nabla f(x^*)=0$, then $f(y) \\geq f(x^*)$ for all y.", "r": "Lecture 4 - Fermat's rule for differentiable convex"}, {"t": "Convex Optimization & FPPA", "s": 3, "ty": "mc", "q": "The subdifferential $\\partial f(x)$ of a convex function $f$ at $x$ is:", "o": ["$\\{\\nabla f(x)\\}$", "$\\{y : f(z) \\geq f(x) + \\langle y, z-x\\rangle, \\forall z\\}$", "$\\{y : f(z) \\leq f(x) + \\langle y, z-x\\rangle, \\forall z\\}$", "$\\{f'(x)\\}$"], "a": 1, "x": "$\\partial f(x) = \\{y \\in \\mathbb{R}^n : f(z) \\geq f(x) + \\langle y, z-x\\rangle, \\forall z \\in \\mathbb{R}^n\\}$. Each element is a subgradient — the 'slope' of a supporting hyperplane. If f is differentiable at x, $\\partial f(x) = \\{\\nabla f(x)\\}$.", "r": "Lecture 4 - Subdifferential definition"}, {"t": "Convex Optimization & FPPA", "s": 3, "ty": "mc", "q": "Fermat's rule for non-differentiable convex functions: $x^*$ is a minimizer iff:", "o": ["$\\nabla f(x^*) = 0$", "$0 \\in \\partial f(x^*)$", "$\\partial f(x^*) = \\emptyset$", "$f(x^*) = 0$"], "a": 1, "x": "For a real-valued convex function: $x^* \\in \\arg\\min f$ iff $0 \\in \\partial f(x^*)$. This generalizes the differentiable case where $\\partial f(x^*) = \\{\\nabla f(x^*)\\}$, giving $\\nabla f(x^*)=0$.", "r": "Lecture 4 - Fermat's rule for non-differentiable convex"}, {"t": "Convex Optimization & FPPA", "s": 3, "ty": "mc", "q": "The proximity operator of a convex function $f$ at $x$ is defined as:", "o": ["$\\arg\\min_u f(u)$", "$\\arg\\min_u \\left\\{\\frac{1}{2}\\|u-x\\|_2^2 + f(u)\\right\\}$", "$\\nabla f(x)$", "$\\arg\\max_u \\{f(u) - \\frac{1}{2}\\|u-x\\|^2\\}$"], "a": 1, "x": "$\\text{prox}_f(x) = \\arg\\min_u \\{\\frac{1}{2}\\|u-x\\|_2^2 + f(u)\\}$. It finds a point close to x that also makes f small. It's a fundamental building block of proximal algorithms.", "r": "Lecture 4/5 - Proximity operator definition"}, {"t": "Convex Optimization & FPPA", "s": 2, "ty": "mc", "q": "The gradient $\\nabla f(x)$ of $f$ at $x = (x_1,\\ldots,x_n)^T$ is:", "o": ["A scalar", "$(\\frac{\\partial f}{\\partial x_1}, \\ldots, \\frac{\\partial f}{\\partial x_n})^T$", "The Hessian matrix", "The directional derivative in all directions"], "a": 1, "x": "$\\nabla f(x) = (\\partial f/\\partial x_1, \\ldots, \\partial f/\\partial x_n)^T$. The gradient is a column vector of all first-order partial derivatives. $\\langle\\nabla f(x), y\\rangle$ gives the directional derivative.", "r": "Lecture 4 - Gradient definition"}, {"t": "Convex Optimization & FPPA", "s": 2, "ty": "mc", "q": "A function $\\phi$ is called coercive if:", "o": ["$\\phi$ is differentiable everywhere", "$\\lim_{\\|x\\| \\to +\\infty} \\phi(x) = +\\infty$", "$\\phi(x) \\geq 0$ for all x", "$\\phi$ is strictly convex"], "a": 1, "x": "$\\phi$ is coercive if $\\lim_{\\|x\\|_2 \\to +\\infty} \\phi(x) = +\\infty$. A proper, lower semicontinuous, convex, and coercive function has a minimizer over $\\mathbb{R}^n$.", "r": "Lecture 4 - Coercive function"}, {"t": "Convex Optimization & FPPA", "s": 2, "ty": "mc", "q": "The directional derivative $D_u f(x)$ in unit direction $u$ is:", "o": ["$\\nabla f(x)^T u$", "$\\lim_{t \\to 0^+} \\frac{f(x+tu)-f(x)}{t}$", "Both A and B are correct", "$\\nabla^2 f(x)u$"], "a": 2, "x": "Both definitions are equivalent when f is differentiable. $D_u f(x) = \\lim_{t\\to 0^+} [f(x+tu)-f(x)]/t = \\langle\\nabla f(x), u\\rangle$. If $D_u f(x) \\geq 0$, f is increasing in direction u.", "r": "Lecture 4 - Directional derivative"}, {"t": "Convex Optimization & FPPA", "s": 2, "ty": "fill", "q": "For a differentiable convex $f$ on convex open $E$, Fermat's rule states: $x^* \\in \\arg\\min f \\iff \\nabla f(x^*) = \\_\\_\\_$", "a": "0", "x": "The zero vector: $\\nabla f(x^*) = \\mathbf{0}$. This follows from $f(y) \\geq f(x^*) + \\langle\\nabla f(x^*), y-x^*\\rangle$ for all y. If $\\nabla f(x^*)=0$, then $f(y) \\geq f(x^*)$ for all y.", "r": "Lecture 4 - Fermat's rule statement"}, {"t": "Image Denoising & FPPA", "s": 2, "ty": "mc", "q": "The three basic types of digital images discussed are:", "o": ["JPEG, PNG, GIF", "Binary, greyscale, true color (RGB)", "Vector, raster, fractal", "Compressed, uncompressed, lossless"], "a": 1, "x": "Three basic types: Binary (1 bit per pixel, black/white), Greyscale (8 bits per pixel, 0-255), True color/RGB (24 bits per pixel, 3×8 bits for R, G, B).", "r": "Lecture 5 - Types of digital images"}, {"t": "Image Denoising & FPPA", "s": 2, "ty": "mc", "q": "For an $m \\times n$ greyscale image matrix $V$, the vectorization $v \\in \\mathbb{R}^{mn}$ is:", "o": ["Stacking rows of V", "Stacking columns of V: $v = (V_{:,1}^T, V_{:,2}^T, \\ldots, V_{:,n}^T)^T$", "Summing each column", "Taking the diagonal of V"], "a": 1, "x": "The vectorization stacks all columns into a single vector: $v = (V_{:,1}^T, V_{:,2}^T, \\ldots, V_{:,n}^T)^T$, where $V_{:,i}$ is the i-th column. For an m×n image, v is a vector of length mn.", "r": "Lecture 5 - Image vectorization"}, {"t": "Image Denoising & FPPA", "s": 2, "ty": "mc", "q": "The ROF (Rudin-Osher-Fatemi) denoising model minimizes:", "o": ["$\\|u-v\\|_1$", "$\\frac{1}{2}\\|u-v\\|_2^2 + \\mu\\|Bu\\|_1$", "$\\|Bu\\|_2^2$", "$\\frac{1}{2}\\|u-v\\|_2^2 + \\mu\\|u\\|_2^2$"], "a": 1, "x": "TV-regularized denoising (ROF model): $\\arg\\min_u \\frac{1}{2}\\|u-v\\|_2^2 + \\mu\\|Bu\\|_1$. The first term is data fidelity (stay close to noisy image v), the second is TV regularization (penalize large differences).", "r": "Lecture 5 - ROF denoising model"}, {"t": "Image Denoising & FPPA", "s": 2, "ty": "mc", "q": "In the ROF model, $B$ is the first-order difference matrix. Its structure is:", "o": ["$B = I_m \\otimes D_n$", "$B = \\begin{pmatrix} I_n \\otimes D_m \\\\ D_n \\otimes I_m \\end{pmatrix}$", "$B = D_m + D_n$", "$B = D_m D_n$"], "a": 1, "x": "$B = \\begin{pmatrix} I_n \\otimes D_m \\\\ D_n \\otimes I_m \\end{pmatrix} \\in \\mathbb{R}^{2d \\times d}$ where $d=mn$. $\\otimes$ is the Kronecker product. B computes horizontal and vertical differences.", "r": "Lecture 5 - First-order difference matrix B"}, {"t": "Image Denoising & FPPA", "s": 2, "ty": "mc", "q": "The Kronecker product $A \\otimes C$ for $A \\in \\mathbb{R}^{m\\times n}, C \\in \\mathbb{R}^{p\\times q}$ results in a matrix of size:", "o": ["$m \\times n$", "$p \\times q$", "$mp \\times nq$", "$mq \\times np$"], "a": 2, "x": "$A \\otimes C \\in \\mathbb{R}^{mp \\times nq}$. Each entry $a_{ij}$ in A is multiplied by the entire matrix C, creating a block matrix: $(A \\otimes C) = [a_{ij}C]_{i=1,\\ldots,m; j=1,\\ldots,n}$.", "r": "Lecture 5 - Kronecker product dimensions"}, {"t": "Image Denoising & FPPA", "s": 2, "ty": "mc", "q": "The proximity operator of $\\rho|\\cdot|$ for $x \\in \\mathbb{R}$ is:", "o": ["$\\text{prox}_{\\rho|\\cdot|}(x) = x$", "$\\text{prox}_{\\rho|\\cdot|}(x) = \\max\\{|x|-\\rho, 0\\} \\cdot \\text{sign}(x)$", "$\\text{prox}_{\\rho|\\cdot|}(x) = x - \\rho$", "$\\text{prox}_{\\rho|\\cdot|}(x) = x + \\rho$"], "a": 1, "x": "Soft-thresholding: $\\text{prox}_{\\rho|\\cdot|}(x) = \\max\\{|x|-\\rho, 0\\} \\cdot \\text{sign}(x)$. Equivalently: = x-ρ if x>ρ; = x+ρ if x<-ρ; = 0 otherwise. This shrinks x toward zero by ρ.", "r": "Lecture 5 - Proximity operator of absolute value"}, {"t": "Image Denoising & FPPA", "s": 1, "ty": "mc", "q": "In the ROF model, $\\mu$ is called the:", "o": ["Step size parameter", "Regularization parameter", "Learning rate", "Convergence tolerance"], "a": 1, "x": "$\\mu \\in \\mathbb{R}^+$ is the regularization parameter. It controls the trade-off: larger μ → more denoising (smoother result), smaller μ → closer to the noisy image (preserves more detail).", "r": "Lecture 5 - Regularization parameter μ"}, {"t": "Image Denoising & FPPA", "s": 1, "ty": "mc", "q": "In a greyscale image, pixel values range from:", "o": ["-1 to 1", "0 to 1 (real numbers)", "0 to 255 (integers)", "0 to 65535"], "a": 2, "x": "Greyscale pixel values range from 0 (black) to 255 (white), using 8 bits (1 byte) per pixel. Other ranges are sometimes used but are generally powers of 2.", "r": "Lecture 5 - Greyscale image range"}, {"t": "Portfolio Optimization", "s": 2, "ty": "mc", "q": "The original Markowitz mean-variance (OMV) model minimizes portfolio variance subject to:", "o": ["$w^T\\mu = 0$ only", "$w^T\\mu = \\rho$, $w^T\\mathbf{1}_N = 1$, $w \\geq \\mathbf{0}_N$", "$w^T\\Sigma w = 0$", "$w \\geq 0$ only"], "a": 1, "x": "OMV: $\\min_w w^T\\Sigma w$ subject to $w^T\\mu = \\rho$ (target return), $w^T\\mathbf{1}_N = 1$ (self-financing), and $w \\geq \\mathbf{0}_N$ (no short-selling).", "r": "Lecture 6 - Markowitz OMV model"}, {"t": "Portfolio Optimization", "s": 2, "ty": "mc", "q": "The constraint $w^T\\mathbf{1}_N = 1$ in portfolio optimization means:", "o": ["Portfolio has zero risk", "Self-financing: full re-investment, no additional money", "Expected return equals 1", "All assets have equal weight"], "a": 1, "x": "$w^T\\mathbf{1}_N = 1$ is the self-financing constraint: no additional money can be used and full re-investment is compulsory. The sum of portfolio weights equals 1.", "r": "Lecture 6 - Self-financing constraint"}, {"t": "Portfolio Optimization", "s": 2, "ty": "mc", "q": "The SSMP (Sparse and Stable Markowitz Portfolios) model uses the objective:", "o": ["$w^T\\Sigma w$ only", "$\\frac{1}{T}\\|Rw - \\rho\\mathbf{1}_T\\|_2^2 + \\tau\\|w\\|_1$", "$\\|Rw\\|_2^2$", "$\\frac{1}{T}\\|Rw - \\rho\\mathbf{1}_T\\|_1$"], "a": 1, "x": "SSMP: $\\min_w \\frac{1}{T}\\|Rw - \\rho\\mathbf{1}_T\\|_2^2 + \\tau\\|w\\|_1$, s.t. $w^T\\hat{\\mu} = \\rho$, $w^T\\mathbf{1}_N = 1$. The ℓ₁ term $\\tau\\|w\\|_1$ promotes sparsity in the portfolio.", "r": "Lecture 6 - SSMP model"}, {"t": "Portfolio Optimization", "s": 2, "ty": "mc", "q": "In SSMP, the sample return matrix $R \\in \\mathbb{R}^{T \\times N}$ has its t-th row representing:", "o": ["Asset weights at time t", "Asset returns at trading time t for all N assets", "Covariance between assets", "Portfolio variance over time"], "a": 1, "x": "R has T rows (trading times) and N columns (assets). The t-th row $r^{(t)}$ contains the returns of all N assets at time t. $\\hat{\\mu} = \\frac{1}{T}R^T\\mathbf{1}_T$ is the sample mean return vector.", "r": "Lecture 6 - Sample return matrix"}, {"t": "Portfolio Optimization", "s": 2, "ty": "mc", "q": "In the FPPA for OMV, the Lipschitz constant of $\\nabla f_1$ where $f_1(w)=w^T\\Sigma w$ is:", "o": ["$L_1 = \\|\\Sigma\\|_2$", "$L_1 = 2\\|\\Sigma\\|_2$", "$L_1 = \\|\\Sigma\\|_F$", "$L_1 = \\text{tr}(\\Sigma)$"], "a": 1, "x": "$\\nabla f_1(w) = 2\\Sigma w$. $\\|\\nabla f_1(x) - \\nabla f_1(y)\\|_2 = 2\\|\\Sigma(x-y)\\|_2 \\leq 2\\|\\Sigma\\|_2\\|x-y\\|_2$. So $L_1 = 2\\|\\Sigma\\|_2$.", "r": "Lecture 6 - Lipschitz constant for OMV"}, {"t": "Portfolio Optimization", "s": 2, "ty": "mc", "q": "The proximity operator of the indicator function $\\iota_d$ (where $\\iota_d(z)=0$ if $z \\geq d$, $+\\infty$ otherwise) is:", "o": ["$\\text{prox}_{\\iota_d}(z) = z$", "$\\text{prox}_{\\iota_d}(z) = \\max(z, d)$", "$\\text{prox}_{\\iota_d}(z) = \\min(z, d)$", "$\\text{prox}_{\\iota_d}(z) = z - d$"], "a": 1, "x": "$\\text{prox}_{\\iota_d}(z) = \\arg\\min_{u \\geq d} \\sum(u_i-z_i)^2 = \\max(z, d)$, component-wise. This projects z onto the constraint set $\\{u: u \\geq d\\}$.", "r": "Lecture 6 - Proximity operator of indicator function"}, {"t": "Portfolio Optimization", "s": 1, "ty": "mc", "q": "The FPPA iteration for OMV requires convergence conditions on parameters $(\\gamma, \\omega)$. The step size $\\gamma$ should satisfy:", "o": ["$\\gamma \\in (0, 1)$", "$\\gamma \\in (0, \\frac{2}{L_1})$", "$\\gamma \\in (0, \\infty)$", "$\\gamma = L_1$"], "a": 1, "x": "The convergence conditions include $\\gamma \\in (0, 2/L_1)$ and $\\omega \\in (0, \\frac{2(2-\\gamma L_1)}{4\\|D\\|_2^2 + L_1(2-\\gamma L_1)})$ where $L_1$ is the Lipschitz constant of $\\nabla f_1$.", "r": "Lecture 6 - FPPA convergence conditions"}, {"t": "Portfolio Optimization", "s": 1, "ty": "fill", "q": "In the OMV model, the objective is to minimize portfolio ___ at a given return level.", "a": "variance", "x": "The objective is to minimize portfolio variance $w^T\\Sigma w$ (considered as portfolio risk) at a given expected return level ρ.", "r": "Lecture 6 - OMV objective"}, {"t": "Linear Regression", "s": 3, "ty": "mc", "q": "A model $y = f(X_1,\\ldots,X_K, \\beta_0,\\ldots,\\beta_K) + \\epsilon$ is LINEAR if:", "o": ["$f$ is a linear function of $X_1,\\ldots,X_K$", "All $\\partial y/\\partial \\beta_i$ are independent of the parameters $\\beta_0,\\ldots,\\beta_K$", "$y$ is a straight line when plotted", "$f$ contains no powers of X"], "a": 1, "x": "A model is linear if all partial derivatives of y with respect to each parameter β_i are independent of the parameters. Example: $y=\\beta_1 X_1^2 + \\beta_2\\sqrt{X_2} + \\beta_3\\ln X_3 + \\epsilon$ is linear. But $y=\\beta_1^2 X_1^2 + \\epsilon$ is nonlinear.", "r": "Lecture 7 - Linear model definition"}, {"t": "Linear Regression", "s": 3, "ty": "mc", "q": "In the simple linear regression model $y_t = \\beta_0 + \\beta_1 x_t + \\epsilon_t$, the error term $\\epsilon_t$ is assumed to be:", "o": ["Dependent on $x_t$", "i.i.d. with mean zero and constant variance $\\sigma^2$", "Always positive", "Normally distributed with mean 1"], "a": 1, "x": "$\\epsilon_t$ is assumed i.i.d. with $E(\\epsilon_t)=0$ and $\\text{var}(\\epsilon_t)=\\sigma^2$. This implies $E(y_t)=\\beta_0+\\beta_1 x_t$ and $\\text{var}(y_t)=\\sigma^2$. Normality is not required for least squares estimation, only for inference.", "r": "Lecture 7 - Error term assumptions"}, {"t": "Linear Regression", "s": 3, "ty": "mc", "q": "The least squares method minimizes the sum of:", "o": ["Horizontal distances", "Squared vertical distances: $\\sum (y_t - \\beta_0 - \\beta_1 x_t)^2$", "Absolute vertical distances", "Perpendicular distances"], "a": 1, "x": "Least squares (direct regression) minimizes $S(\\beta_0,\\beta_1) = \\sum_{t=1}^T (y_t - \\beta_0 - \\beta_1 x_t)^2$, the sum of squared vertical differences between observations and the fitted line.", "r": "Lecture 7 - Least squares criterion"}, {"t": "Linear Regression", "s": 3, "ty": "mc", "q": "The normal equations for simple linear regression are:", "o": ["$\\sum y_t = T\\beta_0 + \\beta_1\\sum x_t$ and $\\sum x_t y_t = \\beta_0\\sum x_t + \\beta_1\\sum x_t^2$", "$y_t = \\beta_0 + \\beta_1 x_t$", "$\\beta_1 = \\sum y_t / \\sum x_t$", "$\\beta_0 = \\beta_1 \\bar{x}$"], "a": 0, "x": "Setting $\\partial S/\\partial\\beta_0 = 0$ and $\\partial S/\\partial\\beta_1 = 0$ gives the normal equations. Solving yields $\\hat{\\beta}_1 = S_{XY}/S_{XX}$ and $\\hat{\\beta}_0 = \\bar{y} - \\hat{\\beta}_1\\bar{x}$.", "r": "Lecture 7 - Normal equations"}, {"t": "Linear Regression", "s": 3, "ty": "mc", "q": "In simple linear regression, the slope estimate $\\hat{\\beta}_1$ equals:", "o": ["$\\frac{\\sum x_t y_t}{\\sum x_t^2}$", "$\\frac{S_{XY}}{S_{XX}}$ where $S_{XY}=\\sum(x_t-\\bar{x})(y_t-\\bar{y})$, $S_{XX}=\\sum(x_t-\\bar{x})^2$", "$\\frac{\\bar{y}}{\\bar{x}}$", "$\\frac{\\sum y_t}{\\sum x_t}$"], "a": 1, "x": "$\\hat{\\beta}_1 = S_{XY}/S_{XX} = \\frac{\\sum(x_t-\\bar{x})(y_t-\\bar{y})}{\\sum(x_t-\\bar{x})^2}$. This is the OLS estimator for the slope. The intercept $\\hat{\\beta}_0 = \\bar{y} - \\hat{\\beta}_1\\bar{x}$.", "r": "Lecture 7 - OLS slope estimator"}, {"t": "Linear Regression", "s": 3, "ty": "mc", "q": "The Hessian matrix of $S(\\beta_0,\\beta_1)$ in simple linear regression is:", "o": ["Singular", "$2\\begin{pmatrix} T & \\sum x_t \\\\ \\sum x_t & \\sum x_t^2 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$", "$2\\begin{pmatrix} \\sum x_t^2 & \\sum x_t \\\\ \\sum x_t & T \\end{pmatrix}$"], "a": 1, "x": "$H = 2\\begin{pmatrix} T & \\sum x_t \\\\ \\sum x_t & \\sum x_t^2 \\end{pmatrix}$. Its determinant is $4[T\\sum x_t^2 - (\\sum x_t)^2] = 4T\\sum(x_t-\\bar{x})^2 > 0$, so H is positive definite → unique global minimum.", "r": "Lecture 7 - Hessian of sum of squares"}, {"t": "Linear Regression", "s": 2, "ty": "mc", "q": "Which of the following is a NONLINEAR model?", "o": ["$y = \\beta_1 X_1^2 + \\beta_2 \\sqrt{X_2} + \\epsilon$", "$y = \\beta_1^2 X_1^2 + \\beta_2 \\sqrt{X_2} + \\epsilon$", "$y = \\beta_0 + \\beta_1 X_1 + \\beta_2 X_2 + \\epsilon$", "$y = \\beta_1 X_1 + \\beta_2 \\ln X_2 + \\epsilon$"], "a": 1, "x": "$y = \\beta_1^2 X_1^2 + \\beta_2\\sqrt{X_2} + \\epsilon$ is nonlinear because $\\partial y/\\partial\\beta_1 = 2\\beta_1 X_1^2$ depends on $\\beta_1$. The other models have derivatives independent of parameters.", "r": "Lecture 7 - Linear vs nonlinear model"}, {"t": "Linear Regression", "s": 2, "ty": "mc", "q": "The direct regression method minimizes the sum of squares of differences in which direction?", "o": ["Horizontal", "Vertical", "Perpendicular", "45-degree angle"], "a": 1, "x": "Direct regression minimizes vertical differences between observations and the regression line. Other methods: reverse regression (horizontal), major axis regression (perpendicular), and reduced major axis (rectangular areas).", "r": "Lecture 7 - Types of regression methods"}, {"t": "Linear Regression", "s": 2, "ty": "fill", "q": "In simple linear regression, $E(y_t) = \\beta_0 + \\beta_1 x_t$ and $\\text{var}(y_t) = \\_\\_\\_$", "a": "sigma^2", "x": "$\\text{var}(y_t) = \\sigma^2$ (constant variance, homoscedasticity). This is one of the key assumptions: the error variance is constant across all observations.", "r": "Lecture 7 - Variance assumption"}, {"t": "Linear Regression", "s": 2, "ty": "mc", "q": "If all $x_t$ values are identical ($x_t = c$ for all t), then:", "o": ["The regression line fits perfectly", "There is no relationship between x and y in the regression context", "$\\beta_1$ can be uniquely estimated", "The Hessian has a larger determinant"], "a": 1, "x": "When all $x_t = c$, $\\sum(x_t-\\bar{x})^2 = 0$, so $|H| = 0$ and the Hessian is singular. In this case, there is no relationship between x and y to estimate via regression.", "r": "Lecture 7 - Degenerate case of regression"}, {"t": "Linear Regression", "s": 2, "ty": "mc", "q": "The least squares estimator minimizes $S(\\beta_0,\\beta_1)$. Its Hessian being positive definite implies:", "o": ["There is no solution", "$S$ has a unique global minimum", "$S$ has multiple local minima", "$S$ has a maximum"], "a": 1, "x": "Since the Hessian is positive definite for any $(\\beta_0,\\beta_1)$, $S$ is a strictly convex quadratic function with a unique global minimum. This minimum is found by solving the normal equations.", "r": "Lecture 7 - Uniqueness of OLS solution"}, {"t": "Linear Regression", "s": 2, "ty": "mc", "q": "$S_{XX}$ in the regression context is defined as:", "o": ["$\\sum x_t^2$", "$\\sum (x_t - \\bar{x})^2$", "$\\sum x_t$", "$(\\sum x_t)^2$"], "a": 1, "x": "$S_{XX} = \\sum_{t=1}^T (x_t - \\bar{x})^2 = \\sum x_t^2 - T\\bar{x}^2$. It measures the variation in the independent variable X. $S_{XX} > 0$ is required for the model to be estimable.", "r": "Lecture 7 - Definition of S_XX"}, {"t": "Multicollinearity & Ridge", "s": 3, "ty": "mc", "q": "Perfect multicollinearity in the multiple linear regression model means:", "o": ["All independent variables are uncorrelated", "There exists a nonzero vector $a$ such that $Xa = \\mathbf{0}$", "The dependent variable is constant", "The sample size equals the number of variables"], "a": 1, "x": "Perfect multicollinearity: there exists nonzero $a = (a_0,a_1,\\ldots,a_K)^T$ such that $Xa = \\mathbf{0}_n$. This means the columns of X are linearly dependent, and $|X^T X| = 0$.", "r": "Lecture 8 - Perfect multicollinearity definition"}, {"t": "Multicollinearity & Ridge", "s": 3, "ty": "mc", "q": "Under perfect multicollinearity, the inverse $(X^T X)^{-1}$:", "o": ["Is well-defined", "Does not exist because $|X^T X| = 0$", "Equals the identity matrix", "Equals $X^T X$"], "a": 1, "x": "With perfect multicollinearity, rank(X) < K+1, so $|X^T X| = 0$ and $(X^T X)^{-1}$ does not exist. The OLS estimator is not uniquely defined.", "r": "Lecture 8 - Consequence of perfect multicollinearity"}, {"t": "Multicollinearity & Ridge", "s": 3, "ty": "mc", "q": "Under collinearity ($Xa \\approx \\mathbf{0}$), the variance of coefficient estimates becomes:", "o": ["Unchanged", "Very large (low estimation accuracy)", "Zero", "Exactly equal to $\\sigma^2$"], "a": 1, "x": "When $|X^T X| \\approx 0$, $(X^T X)^{-1}$ has very large diagonal entries. Since $D(b) = \\sigma^2(X^T X)^{-1}$, the variances of the coefficient estimates become very large, leading to low estimation accuracy.", "r": "Lecture 8 - Effect of collinearity on variance"}, {"t": "Multicollinearity & Ridge", "s": 3, "ty": "mc", "q": "The covariance matrix of the OLS estimator $b$ is:", "o": ["$\\sigma^2 I$", "$\\sigma^2 (X^T X)^{-1}$", "$(X^T X)^{-1} X^T$", "$X^T X$"], "a": 1, "x": "$D(b) = D((X^T X)^{-1}X^T y) = (X^T X)^{-1}X^T D(y)X(X^T X)^{-1} = (X^T X)^{-1}X^T(\\sigma^2 I)X(X^T X)^{-1} = \\sigma^2(X^T X)^{-1}$.", "r": "Lecture 8 - Covariance matrix of OLS"}, {"t": "Multicollinearity & Ridge", "s": 3, "ty": "mc", "q": "Multicollinearity is equivalent to $X^T X$ having:", "o": ["All eigenvalues equal 1", "An eigenvalue close to 0", "All eigenvalues equal 0", "Only positive eigenvalues"], "a": 1, "x": "From $X^T X = U\\Lambda U^T$, $Xa \\approx 0$ implies $a^T X^T Xa = z^T\\Lambda z \\approx 0$, where $z=U^T a \\neq 0$. This forces $\\lambda_{j'} \\approx 0$ for some j'. So multicollinearity ⇔ an eigenvalue ≈ 0 ⇔ $|X^T X| \\approx 0$.", "r": "Lecture 8 - Eigenvalue criterion for multicollinearity"}, {"t": "Multicollinearity & Ridge", "s": 3, "ty": "mc", "q": "The ridge regression estimator is:", "o": ["$b = (X^T X)^{-1} X^T y$", "$b(\\kappa) = (X^T X + \\kappa I)^{-1} X^T y$", "$b = X^T y / (X^T X)$", "$b(\\kappa) = (X^T X)^{-1}(X^T y + \\kappa)$"], "a": 1, "x": "Ridge estimator: $b(\\kappa) = (X^T X + \\kappa I)^{-1}X^T y$, where $\\kappa > 0$ is the ridge parameter. Adding $\\kappa I$ increases eigenvalues from $\\lambda$ to $\\lambda+\\kappa$, avoiding the near-zero eigenvalue problem.", "r": "Lecture 8 - Ridge regression estimator"}, {"t": "Multicollinearity & Ridge", "s": 3, "ty": "mc", "q": "The ridge regression optimization problem is:", "o": ["$\\min_\\beta \\|X\\beta - y\\|_1$", "$\\min_\\beta \\{\\|X\\beta - y\\|_2^2 + \\kappa\\|\\beta\\|_2^2\\}$", "$\\min_\\beta \\|X\\beta - y\\|_2^2$ only", "$\\min_\\beta \\|\\beta\\|_2^2$ only"], "a": 1, "x": "Ridge regression: $\\min_\\beta \\|X\\beta - y\\|_2^2 + \\kappa\\|\\beta\\|_2^2$. The first term is the OLS objective, the second is an $\\ell_2$ penalty that shrinks coefficients toward zero. This is a special case of Tikhonov regularization.", "r": "Lecture 8 - Ridge optimization problem"}, {"t": "Multicollinearity & Ridge", "s": 3, "ty": "mc", "q": "Ridge regression trades off:", "o": ["Speed vs accuracy", "Unbiasedness for higher numerical stability (lower variance)", "Complexity vs simplicity", "Linearity vs nonlinearity"], "a": 1, "x": "Ridge regression loses unbiasedness in exchange for higher numerical stability and thus higher calculation accuracy. It introduces bias but can substantially reduce variance, potentially improving MSE.", "r": "Lecture 8 - Bias-variance tradeoff in ridge"}, {"t": "Multicollinearity & Ridge", "s": 2, "ty": "mc", "q": "In the bivariate regression example, as the correlation $r_{12}$ between $x_1$ and $x_2$ increases:", "o": ["$\\text{var}(b_1)$ decreases", "$\\text{var}(b_1)$ increases: $\\text{var}(b_1) = \\frac{\\sigma^2}{(1-r_{12}^2)L_{11}}$", "$\\text{var}(b_1)$ remains constant", "$\\text{var}(b_1) = 0$"], "a": 1, "x": "$\\text{var}(b_1) = \\sigma^2/[(1-r_{12}^2)L_{11}]$. As $r_{12}^2 \\to 1$, the denominator $\\to 0$ and $\\text{var}(b_1) \\to \\infty$. When $r_{12}=1$ (perfect correlation), variance is infinite — the model is not estimable.", "r": "Lecture 8 - Variance inflation with correlation"}, {"t": "Multicollinearity & Ridge", "s": 2, "ty": "mc", "q": "If $\\lambda$ is an eigenvalue of $X^T X$, then the corresponding eigenvalue of $X^T X + \\kappa I$ is:", "o": ["$\\lambda$", "$\\kappa$", "$\\lambda + \\kappa$", "$\\lambda \\cdot \\kappa$"], "a": 2, "x": "Adding $\\kappa I$ shifts all eigenvalues by $\\kappa$: $\\lambda \\to \\lambda+\\kappa$. This is why $X^T X + \\kappa I$ is better conditioned — near-zero eigenvalues become at least $\\kappa$, preventing the inversion instability.", "r": "Lecture 8 - Ridge eigenvalue shift"}, {"t": "Multicollinearity & Ridge", "s": 2, "ty": "mc", "q": "When perfect multicollinearity exists, the column rank of $X$ is:", "o": ["Equal to $K+1$", "Strictly smaller than $K+1$", "Equal to $n$ (sample size)", "Always 1"], "a": 1, "x": "With perfect multicollinearity, $\\text{rank}(X) < K+1$. This means $|X^T X| = 0$ and the OLS estimator is not uniquely defined.", "r": "Lecture 8 - Rank deficiency in multicollinearity"}, {"t": "Multicollinearity & Ridge", "s": 2, "ty": "mc", "q": "The ridge estimator $b(\\kappa)$ is a biased estimator of $\\beta$. The bias:", "o": ["Is zero for all $\\kappa$", "Increases with $\\kappa$ (more shrinkage = more bias)", "Decreases with $\\kappa$", "Is independent of $\\kappa$"], "a": 1, "x": "As $\\kappa$ increases, more shrinkage is applied, bias increases but variance decreases. The optimal $\\kappa$ balances bias and variance. When $\\kappa=0$, ridge = OLS (unbiased). When $\\kappa\\to\\infty$, all coefficients $\\to 0$.", "r": "Lecture 8 - Ridge bias-variance tradeoff"}, {"t": "Multicollinearity & Ridge", "s": 1, "ty": "mc", "q": "Before applying ridge regression, it is important to first:", "o": ["Remove all outliers", "Standardize the data (variables on same scale)", "Double the sample size", "Remove the intercept term"], "a": 1, "x": "The data should be standardized before ridge regression because the penalty $\\kappa\\|\\beta\\|^2$ is sensitive to the scale of variables. Without standardization, variables with larger scales are penalized more heavily.", "r": "Lecture 8 - Standardization before ridge"}, {"t": "Sensitivity Analysis", "s": 2, "ty": "mc", "q": "The sensitivity $S(x, r) = \\frac{\\Delta x / x}{\\Delta r / r}$ measures:", "o": ["Absolute change in x", "Relative (percentage) change in x per relative change in r", "The derivative dx/dr", "The elasticity only at r=0"], "a": 1, "x": "Sensitivity $S(x,r) = (\\Delta x/x)/(\\Delta r/r)$ measures the percentage change in the optimal x per percentage change in parameter r. If $S(x,r)=2$, a 1% change in r causes about a 2% change in x.", "r": "Lecture 1/3 - Sensitivity definition"}, {"t": "Sensitivity Analysis", "s": 2, "ty": "mc", "q": "In the pig problem sensitivity analysis, if the price falling rate r increases from 0.01 to 0.011 (10% increase), the optimal time:", "o": ["Increases by about 10%", "Decreases (x becomes smaller, sell sooner)", "Stays the same", "Becomes negative"], "a": 1, "x": "From $x = 7/(25r) - 20$, as r increases, x decreases. A faster-falling price means you should sell sooner. The formula shows an inverse relationship between r and x.", "r": "Lecture 1 - Pig sensitivity result"}, {"t": "Sensitivity Analysis", "s": 1, "ty": "mc", "q": "For the TV problem, $S(x_1, a) \\approx -1.1$ and $S(x_2, a) \\approx 0.27$. This means:", "o": ["Both products are equally sensitive", "19-inch sets (x₁) are much more sensitive to their price elasticity than 21-inch sets (x₂)", "21-inch sets are more sensitive", "Neither product is sensitive"], "a": 1, "x": "The 19-inch set production (x₁) is about 4× more sensitive to its own price elasticity than 21-inch set production (x₂). A 10% increase in elasticity a → about 11% fewer 19-inch sets, but only ~2.7% more 21-inch sets.", "r": "Lecture 2 - TV sensitivity results"}, {"t": "Convex Optimization & FPPA", "s": 2, "ty": "fill", "q": "For $f(x) = \\rho|x|$ with $\\rho>0$, the proximity operator at $x=5$ with $\\rho=3$ gives $\\text{prox}_{\\rho|\\cdot|}(5) = \\_\\_\\_$", "a": "2", "x": "Since $5 > 3$, $\\text{prox}_{\\rho|\\cdot|}(5) = 5 - 3 = 2$. The soft-thresholding operator shrinks the value toward zero by ρ.", "r": "Lecture 5 - Proximity operator calculation"}, {"t": "Convex Optimization & FPPA", "s": 2, "ty": "mc", "q": "A proper function $\\phi$ on $\\mathbb{R}^n$ satisfies:", "o": ["$\\phi(x) = +\\infty$ for all x", "$\\phi(x) > -\\infty$ for all x and $\\phi(x) < +\\infty$ for at least one x", "$\\phi$ is continuous everywhere", "$\\phi$ is differentiable"], "a": 1, "x": "A function $\\phi: \\mathbb{R}^n \\to (-\\infty, +\\infty]$ is proper if $\\phi(x) > -\\infty$ for all x (never takes $-\\infty$) and there exists at least one x with $\\phi(x) < +\\infty$ (domain is nonempty).", "r": "Lecture 4 - Proper function definition"}];
+</script>
+<script>
+(function(){
+var Q = QDATA;
+if (!Q || Q.length === 0) { document.body.innerHTML = '<h1>Error: No questions loaded</h1>'; return; }
+
+var filteredQ = Q.slice();
+var currentIdx = 0;
+var answered = {};
+var wrongSet = new Set();
+try { var saved = JSON.parse(localStorage.getItem('mm_wrong') || '[]'); saved.forEach(function(i){ wrongSet.add(i); }); } catch(e){}
+var topicFilter = 'all';
+var starFilter = 'all';
+
+function saveWrong(){ localStorage.setItem('mm_wrong', JSON.stringify(Array.from(wrongSet))); updateWrongCount(); }
+
+function show(id){ ['homeScreen','quizScreen','finishScreen','wrongScreen'].forEach(function(s){ document.getElementById(s).classList.add('hidden'); }); document.getElementById(id).classList.remove('hidden'); }
+
+function initHome(){
+  var topics = {};
+  Q.forEach(function(q){ topics[q.t] = true; });
+  var html = '<button class="chip active" data-topic="all">全部</button>';
+  Object.keys(topics).forEach(function(t){ html += '<button class="chip" data-topic="'+t+'">'+t+'</button>'; });
+  document.getElementById('topicChips').innerHTML = html;
+  document.getElementById('matchCount').textContent = Q.length;
+  updateWrongCount();
+  document.getElementById('btnStart').onclick = startQuiz;
+  document.getElementById('btnWrongHome').onclick = showWrongList;
+
+  document.getElementById('topicChips').onclick = function(e){
+    if (e.target.classList.contains('chip')) {
+      topicFilter = e.target.dataset.topic;
+      var chips = document.querySelectorAll('#topicChips .chip');
+      chips.forEach(function(c){ c.classList.toggle('active', c.dataset.topic === topicFilter); });
+      applyFilters();
+    }
+  };
+
+  document.getElementById('starChips').onclick = function(e){
+    if (e.target.classList.contains('chip')) {
+      starFilter = e.target.dataset.stars;
+      var chips = document.querySelectorAll('#starChips .chip');
+      chips.forEach(function(c){ c.classList.toggle('active', c.dataset.stars === starFilter); });
+      applyFilters();
+    }
+  };
+}
+
+function applyFilters(){
+  filteredQ = Q.filter(function(q){
+    if (topicFilter !== 'all' && q.t !== topicFilter) return false;
+    if (starFilter !== 'all' && q.s !== parseInt(starFilter)) return false;
+    return true;
+  });
+  document.getElementById('matchCount').textContent = filteredQ.length;
+}
+
+function updateWrongCount(){
+  var cnt = wrongSet.size;
+  document.getElementById('wrongCountHome').textContent = cnt;
+  document.getElementById('btnWrongHome').style.display = cnt > 0 ? '' : 'none';
+}
+
+function startQuiz(){
+  if (filteredQ.length === 0) { alert('No questions match filters'); return; }
+  currentIdx = 0; answered = {};
+  show('quizScreen');
+  renderQ();
+}
+
+function renderQ(){
+  var q = filteredQ[currentIdx];
+  var total = filteredQ.length;
+  document.getElementById('progressFill').style.width = ((currentIdx+1)/total*100)+'%';
+  document.getElementById('progressLabel').textContent = (currentIdx+1)+'/'+total;
+
+  var starsHtml = q.s===3?'⭐⭐⭐ 高频':q.s===2?'⭐⭐ 中频':'⭐ 低频';
+  document.getElementById('badgeRow').innerHTML = '<span class="badge">'+q.t+'</span><span class="badge imp">'+starsHtml+'</span><span class="badge" style="background:#f0fdf4;color:#15803d;border-color:#bbf7d0">'+(q.ty==='mc'?'选择题':'填空题')+'</span>';
+
+  var key = currentIdx;
+  var html = '<div class="q-type">第 '+(currentIdx+1)+' 题 - '+(q.ty==='mc'?'单选题':'填空题')+'</div>';
+  html += '<div class="q-title">'+q.q+'</div>';
+
+  var hasAnswer = (answered[key] !== undefined);
+
+  if (q.ty === 'mc') {
+    html += '<div class="options">';
+    q.o.forEach(function(opt, i){
+      var cls = 'opt-btn';
+      if (hasAnswer) {
+        if (i === q.a) cls += ' show-correct';
+        else if (i === answered[key]) cls += ' wrong';
+      }
+      html += '<button class="'+cls+'" data-idx="'+i+'" '+(hasAnswer?'disabled':'')+'><strong>'+String.fromCharCode(65+i)+'.</strong> '+opt+'</button>';
+    });
+    html += '</div>';
+  } else {
+    html += '<input type="text" class="fill-input" id="fillInput" placeholder="Enter answer..." '+(hasAnswer?'disabled':'')+'>';
+    html += '<button class="fill-submit" id="fillSubmit" '+(hasAnswer?'disabled':'')+'>Submit</button>';
+  }
+
+  if (hasAnswer) {
+    var isCorrect = q.ty==='mc' ? answered[key]===q.a : checkFill(answered[key], q.a);
+    html += '<div class="explain show"><strong>'+(isCorrect?'✓ Correct!':'✗ Wrong')+'</strong><br><br>'+q.x+'<span class="ref">'+q.r+'</span></div>';
+  } else {
+    html += '<div class="explain" id="explainBox"></div>';
+  }
+
+  document.getElementById('qCard').innerHTML = html;
+  document.getElementById('btnPrev').disabled = currentIdx === 0;
+  document.getElementById('btnNext').textContent = (currentIdx >= total-1 && hasAnswer) ? '查看成绩' : '下一题';
+
+  if (q.ty === 'mc' && !hasAnswer) {
+    var btns = document.querySelectorAll('.opt-btn');
+    btns.forEach(function(b){ b.onclick = function(){ answerMC(parseInt(b.dataset.idx)); }; });
+  }
+  if (q.ty === 'fill' && !hasAnswer) {
+    var submitBtn = document.getElementById('fillSubmit');
+    if (submitBtn) submitBtn.onclick = answerFill;
+  }
+
+  window.scrollTo(0,0);
+  if (typeof renderMathInElement !== "undefined") {
+    setTimeout(function(){
+      renderMathInElement(document.getElementById("qCard"), {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "$", right: "$", display: false}
+        ],
+        throwOnError: false
+      });
+      var explainBox = document.getElementById("explainBox");
+      if (explainBox && explainBox.classList.contains("show")) {
+        renderMathInElement(explainBox, {delimiters: [{left: "$", right: "$", display: false},{left: "$$", right: "$$", display: true}], throwOnError: false});
+      }
+    }, 50);
+  }
+}
+
+function answerMC(choice){
+  var q = filteredQ[currentIdx];
+  answered[currentIdx] = choice;
+  if (choice !== q.a) wrongSet.add(currentIdx); else wrongSet.delete(currentIdx);
+  saveWrong(); renderQ();
+}
+
+function answerFill(){
+  var input = document.getElementById('fillInput');
+  if (!input) return;
+  var val = input.value.trim();
+  if (!val) return;
+  var q = filteredQ[currentIdx];
+  answered[currentIdx] = val;
+  if (!checkFill(val, q.a)) wrongSet.add(currentIdx); else wrongSet.delete(currentIdx);
+  saveWrong(); renderQ();
+}
+
+function checkFill(user, correct){
+  var u = user.toLowerCase().replace(/\s+/g,'').replace(/%/g,'');
+  var c = correct.toLowerCase().replace(/\s+/g,'').replace(/%/g,'');
+  // Handle LaTeX: strip $ signs and braces for comparison
+  u = u.replace(/\$/g,'').replace(/[{}]/g,'');
+  c = c.replace(/\$/g,'').replace(/[{}]/g,'');
+  var un = parseFloat(u), cn = parseFloat(c);
+  if (!isNaN(un) && !isNaN(cn)) return Math.abs(un-cn) < Math.max(0.01, cn*0.03);
+  return u === c || u.replace(/\\/g,'') === c.replace(/\\/g,'');
+}
+
+function nextQ(){
+  if (answered[currentIdx] === undefined && filteredQ[currentIdx].ty === 'fill') { answerFill(); return; }
+  if (currentIdx >= filteredQ.length - 1) { showFinish(); return; }
+  currentIdx++; renderQ();
+}
+
+function prevQ(){ if (currentIdx>0){ currentIdx--; renderQ(); } }
+
+function showFinish(){
+  show('finishScreen');
+  var total = filteredQ.length, correct = 0;
+  filteredQ.forEach(function(q,i){
+    if (answered[i] !== undefined){
+      if (q.ty==='mc' ? answered[i]===q.a : checkFill(answered[i],q.a)) correct++;
+    }
+  });
+  var wrong = total - correct, pct = total>0?Math.round(correct/total*100):0;
+  var emoji = pct>=90?'🎉':pct>=70?'👍':pct>=50?'📚':'💪';
+  document.getElementById('finishContent').innerHTML = '<h2>'+emoji+' 完成!</h2><div class="score">'+pct+'<span style="font-size:24px">%</span></div><div class="stat-row"><div class="stat"><div class="n" style="color:#16a34a">'+correct+'</div><div class="l">正确</div></div><div class="stat"><div class="n" style="color:#dc2626">'+wrong+'</div><div class="l">错误</div></div><div class="stat"><div class="n">'+total+'</div><div class="l">总计</div></div></div>'+(wrong>0?'<p style="margin-top:16px;color:#555">错题已保存到错题集</p>':'<p style="margin-top:16px;color:#16a34a">全部正确!</p>');
+}
+
+function showWrongList(){
+  show('wrongScreen');
+  var container = document.getElementById('wrongContent');
+  if (wrongSet.size === 0) {
+    container.innerHTML = '<div class="finish"><h2>📋</h2><p>还没有错题</p></div>';
+    return;
+  }
+  var html = '<p style="color:#555;margin-bottom:16px">共 <strong>'+wrongSet.size+'</strong> 道错题</p>';
+  var indices = Array.from(wrongSet).map(Number).sort(function(a,b){return a-b;});
+  indices.forEach(function(idx){
+    var q = Q[idx];
+    if (!q) return;
+    html += '<div class="wrong-item"><div class="q">'+(idx+1)+'. ['+q.t+'] '+q.q+'</div><div class="a">你的答案: <span style="color:#dc2626">'+(answered[idx]||'(未作答)')+'</span> | 正确答案: <span>'+ (q.ty==='mc'?q.o[q.a]:q.a) +'</span></div><div style="font-size:13px;color:#555;margin-top:6px">'+q.x+'</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+function clearWrong(){ if(confirm('确定清空所有错题?')){ wrongSet.clear(); saveWrong(); showWrongList(); } }
+
+function goHome(){ show('homeScreen'); applyFilters(); updateWrongCount(); }
+
+document.getElementById('btnNext').onclick = nextQ;
+document.getElementById('btnPrev').onclick = prevQ;
+document.getElementById('btnHome').onclick = goHome;
+document.getElementById('btnFinishHome').onclick = goHome;
+document.getElementById('btnWrongBack').onclick = goHome;
+document.getElementById('btnClearWrong').onclick = clearWrong;
+
+initHome();
+goHome();
+})();
+</script>
+</body>
+</html>
